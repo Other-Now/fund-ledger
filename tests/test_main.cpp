@@ -1,5 +1,6 @@
 // Unit tests, property tests over random scenarios, crash/rollback test and
 // a concurrent cut-off test. No framework: CHECK counts and reports.
+#include <algorithm>
 #include <atomic>
 #include <filesystem>
 #include <fstream>
