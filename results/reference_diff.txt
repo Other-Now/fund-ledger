@@ -1,0 +1,11 @@
+seed 1: MATCH  254 valuation days, 508 class NAVs, 11331 orders (10599 priced, 732 rejected); recon clean
+seed 2: MATCH  254 valuation days, 508 class NAVs, 11088 orders (10514 priced, 574 rejected); recon clean
+seed 3: MATCH  254 valuation days, 508 class NAVs, 10684 orders (10344 priced, 340 rejected); recon clean
+seed 4: MATCH  254 valuation days, 508 class NAVs, 11291 orders (10582 priced, 709 rejected); recon clean
+seed 5: MATCH  254 valuation days, 508 class NAVs, 10602 orders (9925 priced, 677 rejected); recon clean
+seed 6: MATCH  254 valuation days, 508 class NAVs, 11558 orders (10936 priced, 622 rejected); recon clean
+seed 7: MATCH  254 valuation days, 508 class NAVs, 10881 orders (10254 priced, 627 rejected); recon clean
+seed 8: MATCH  254 valuation days, 508 class NAVs, 11079 orders (10411 priced, 668 rejected); recon clean
+seed 9: MATCH  254 valuation days, 508 class NAVs, 11239 orders (10625 priced, 614 rejected); recon clean
+seed 10: MATCH  254 valuation days, 508 class NAVs, 10154 orders (9683 priced, 471 rejected); recon clean
+seed 11: MATCH  254 valuation days, 508 class NAVs, 51031 orders (49393 priced, 1638 rejected); recon clean

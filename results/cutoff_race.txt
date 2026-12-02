@@ -1,0 +1,12 @@
+variant                   orders  stranded  wrong_window
+safe (guard + flush)        4423         0             0
+no flush on close           3837        47             0
+no closed-date guard        4585        16             0
+variant                   orders  stranded  wrong_window
+safe (guard + flush)        5056         0             0
+no flush on close           4120        35             0
+no closed-date guard        4564         9             0
+variant                   orders  stranded  wrong_window
+safe (guard + flush)        5067         0             0
+no flush on close           2733        76             0
+no closed-date guard        2750        13             0

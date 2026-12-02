@@ -1,0 +1,61 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build -j4
+      - name: unit + property + crash/rollback + concurrency tests
+        run: ./build/fl_tests 60
+      - name: reference model diff (3 seeds, plus a 200 orders/day year)
+        run: |
+          for s in 1 2 3; do tools/check_reference.sh build $s; done
+          tools/check_reference.sh build 11 200
+      - name: process-kill crash test
+        run: python3 tools/crash_test.py --build build --kills 100
+
+  sanitizers:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        san: [address, thread]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - run: cmake -S . -B build -DFL_SANITIZE=${{ matrix.san }} -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - run: cmake --build build -j4 --target fl_tests cutoff_race
+      - run: ./build/fl_tests 15
+        env:
+          TSAN_OPTIONS: halt_on_error=1
+          ASAN_OPTIONS: detect_leaks=1
+      - run: ./build/cutoff_race --days 5 --threads 8
+        env:
+          TSAN_OPTIONS: halt_on_error=1
+
+  mutants:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - run: python3 tools/mutants.py
+
+  bench-smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j4
+      - run: |
+          for m in direct group; do ./build/intake_bench --threads 8 --orders 250 --mode $m --sync full; done
+          ./build/cutoff_race --days 10 --threads 8

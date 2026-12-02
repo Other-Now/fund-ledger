@@ -1,0 +1,13 @@
+[CAUGHT]  1. cut-off is inclusive: an order at exactly 12:00:00 deals today  <- tests, reference diff
+[CAUGHT]  2. fee accrues one day per NAV, ignoring weekends and holidays  <- reference diff
+[CAUGHT]  3. subscription units rounded half-up instead of down (fund over-issues)  <- reference diff
+[CAUGHT]  4. redemption proceeds truncated instead of rounded  <- tests, reference diff
+[CAUGHT]  5. NAV per unit truncated instead of rounded  <- tests, reference diff
+[CAUGHT]  6. last class gets its rounded share, not the remainder (pennies leak)  <- tests
+[CAUGHT]  7. gain/loss split equally between classes instead of by net assets  <- reference diff
+[CAUGHT]  8. settlement at T+1 instead of T+settle_lag  <- tests, reference diff
+[CAUGHT]  9. redemption check ignores units already promised to pending redemptions  <- tests, reference diff
+[CAUGHT] 10. trade booked at qty x price instead of the change in position value  <- tests, reference diff
+[MISSED] 11. management fees never paid out of cash
+[CAUGHT] 12. intake drops the closed-date guard (late orders aimed at a struck NAV)  <- tests
+mutants caught: 11/12

@@ -1,0 +1,2 @@
+141 kill -9 equivalents over 142 runs; killed at: day.after_dealing x9, day.after_settle x8, day.after_strike x13, day.before_commit x5, intake.after_insert x70, save.after_holdings x8, save.after_journal x6, strike.after_fees x15, strike.after_reval x7
+results identical to uninterrupted run: True; recon clean: True
